@@ -1,0 +1,348 @@
+import type { Proposal } from "./types";
+
+function daysFromNow(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function hoursAgo(hours: number): string {
+  return new Date(Date.now() - hours * 3600 * 1000).toISOString();
+}
+
+export function buildSeedProposals(workspaceId: string, senderName: string, senderCompany: string): Proposal[] {
+  return [
+    {
+      id: "prop-seed-acme",
+      workspaceId,
+      slug: "acme-redesign-2026",
+      title: "Acme Corp — Web App Redesign & Conversion Sprint",
+      clientName: "Priya Mehta",
+      clientCompany: "Acme FinOps",
+      clientEmail: "priya@acmefinops.example",
+      senderName,
+      senderCompany,
+      executiveSummary:
+        "Following our discovery call on onboarding drop-off, this proposal outlines a focused 5-week redesign of Acme FinOps' self-serve signup flow, pricing page, and dashboard navigation. Goal: raise trial-to-activated conversion without rewriting your backend APIs.",
+      currency: "USD",
+      validUntil: daysFromNow(21),
+      paymentTerms: "50% deposit upon acceptance, 50% on handoff to engineering. Net 14 days.",
+      notes: "Includes Figma component library, Loom walkthroughs for every flow, and 14 days of post-handoff QA support.",
+      status: "viewed",
+      source: "seed",
+      tiers: [
+        {
+          id: "tier-audit",
+          name: "Starter Audit",
+          tagline: "Fast teardown & prioritized UX fixes",
+          price: 4500,
+          billingType: "one_time",
+          recommended: false,
+          deliverables: [
+            "Full funnel heuristic teardown (signup to first value)",
+            "Annotated Figma redesign of top 3 high-friction screens",
+            "Prioritized 30-day implementation roadmap",
+            "1 executive readout workshop (60 min)",
+          ],
+        },
+        {
+          id: "tier-sprint",
+          name: "Growth Redesign",
+          tagline: "Complete end-to-end redesign + dev handoff",
+          price: 9800,
+          billingType: "one_time",
+          recommended: true,
+          deliverables: [
+            "Everything in Starter Audit",
+            "Redesigned onboarding, billing & dashboard shell (18 screens)",
+            "Responsive mobile layouts & reusable Figma tokens",
+            "Interactive prototype for stakeholder & user testing",
+            "Weekly Slack & Loom progress reviews + eng QA",
+          ],
+        },
+        {
+          id: "tier-partner",
+          name: "Full Launch Partner",
+          tagline: "Design + production Next.js implementation",
+          price: 16500,
+          billingType: "one_time",
+          recommended: false,
+          deliverables: [
+            "Everything in Growth Redesign",
+            "Production Tailwind/React UI components shipped via PR",
+            "Analytics event instrumentation spec (PostHog/Segment)",
+            "30-day post-launch conversion tuning sprint",
+          ],
+        },
+      ],
+      addOns: [
+        {
+          id: "addon-copy",
+          name: "Conversion Copywriting Pack",
+          description: "Headline variants, pricing microcopy, and empty-state guidance across key flows.",
+          price: 1800,
+          billingType: "one_time",
+        },
+        {
+          id: "addon-video",
+          name: "Product Walkthrough Video (90s)",
+          description: "Scripted, edited product tour embedded on signup and pricing pages.",
+          price: 2200,
+          billingType: "one_time",
+        },
+        {
+          id: "addon-retainer",
+          name: "Ongoing Design Advisory",
+          description: "Weekly office hours and async PR design reviews after launch.",
+          price: 1500,
+          billingType: "monthly",
+        },
+      ],
+      timeline: [
+        {
+          id: "tl-1",
+          phase: "Week 1 — Discovery & Audit",
+          duration: "1 week",
+          outcome: "Funnel teardown, stakeholder alignment, and wireframe architecture signed off.",
+        },
+        {
+          id: "tl-2",
+          phase: "Weeks 2–3 — Core UI & Prototype",
+          duration: "2 weeks",
+          outcome: "High-fidelity screens in Figma, component tokens, and clickable prototype.",
+        },
+        {
+          id: "tl-3",
+          phase: "Weeks 4–5 — Handoff & QA",
+          duration: "2 weeks",
+          outcome: "Specs finalized, engineering handoff complete, and launch checklist verified.",
+        },
+      ],
+      viewCount: 4,
+      lastViewedAt: hoursAgo(2),
+      acceptance: null,
+      changeRequest: null,
+      activity: [
+        {
+          id: "act-acme-1",
+          type: "created_via_mcp",
+          actor: "Claude (MCP)",
+          summary: "Drafted proposal from discovery call notes with 3 tiers and 3 optional add-ons.",
+          timestamp: hoursAgo(26),
+        },
+        {
+          id: "act-acme-2",
+          type: "published",
+          actor: senderName,
+          summary: "Published live client approval room at /p/acme-redesign-2026.",
+          timestamp: hoursAgo(24),
+        },
+        {
+          id: "act-acme-3",
+          type: "viewed",
+          actor: "Client Viewer",
+          summary: "Proposal opened (4 total views recorded).",
+          timestamp: hoursAgo(2),
+        },
+      ],
+      createdAt: hoursAgo(26),
+      updatedAt: hoursAgo(2),
+    },
+    {
+      id: "prop-seed-northwind",
+      workspaceId,
+      slug: "northwind-analytics-setup",
+      title: "Northwind Logistics — Executive BI & Spend Dashboard",
+      clientName: "Daniel Brooks",
+      clientCompany: "Northwind Logistics",
+      clientEmail: "dbrooks@northwind.example",
+      senderName,
+      senderCompany,
+      executiveSummary:
+        "Consolidated reporting layer connecting ERP, card spend, and vendor invoice exports into a single live executive dashboard with automated weekly variance summaries.",
+      currency: "USD",
+      validUntil: daysFromNow(14),
+      paymentTerms: "Milestone billing: 40% kickoff, 40% UAT, 20% go-live.",
+      notes: "Data stays exclusively inside Northwind's own cloud warehouse.",
+      status: "accepted",
+      source: "seed",
+      tiers: [
+        {
+          id: "tier-nw-core",
+          name: "Core Reporting",
+          tagline: "Single-entity live spend dashboard",
+          price: 7500,
+          billingType: "one_time",
+          recommended: false,
+          deliverables: [
+            "Warehouse schema + automated CSV/API ingestion",
+            "Executive spend & vendor variance dashboard",
+            "Team training workshop",
+          ],
+        },
+        {
+          id: "tier-nw-multi",
+          name: "Multi-Entity Rollup",
+          tagline: "Consolidated cross-region view + alerts",
+          price: 12400,
+          billingType: "one_time",
+          recommended: true,
+          deliverables: [
+            "Everything in Core Reporting",
+            "Multi-currency rollup (USD/EUR/SGD)",
+            "Budget threshold email alerts",
+            "Role-based access for finance & dept leads",
+          ],
+        },
+      ],
+      addOns: [
+        {
+          id: "addon-nw-sl",
+          name: "Slack Digest Integration",
+          description: "Automated Monday morning KPI snapshot posted to #finance-leadership.",
+          price: 1200,
+          billingType: "one_time",
+        },
+      ],
+      timeline: [
+        {
+          id: "tl-nw-1",
+          phase: "Week 1 — Data Mapping",
+          duration: "1 week",
+          outcome: "Source schemas validated and transformation pipeline running.",
+        },
+        {
+          id: "tl-nw-2",
+          phase: "Weeks 2–3 — Dashboard Build",
+          duration: "2 weeks",
+          outcome: "KPI views tested with finance lead and signed off for rollout.",
+        },
+      ],
+      viewCount: 7,
+      lastViewedAt: hoursAgo(8),
+      acceptance: {
+        acceptedAt: hoursAgo(8),
+        acceptedByName: "Daniel Brooks",
+        acceptedByEmail: "dbrooks@northwind.example",
+        signatureText: "Daniel Brooks",
+        selectedTierId: "tier-nw-multi",
+        selectedTierName: "Multi-Entity Rollup",
+        selectedAddOnIds: ["addon-nw-sl"],
+        selectedAddOnNames: ["Slack Digest Integration"],
+        computedTotal: 13600,
+        note: "Approved! Please send the kickoff invoice to ap@northwind.example.",
+      },
+      changeRequest: null,
+      activity: [
+        {
+          id: "act-nw-1",
+          type: "created_via_mcp",
+          actor: "Claude (MCP)",
+          summary: "Created proposal from RFP PDF summary.",
+          timestamp: hoursAgo(72),
+        },
+        {
+          id: "act-nw-2",
+          type: "published",
+          actor: senderName,
+          summary: "Published proposal for client review.",
+          timestamp: hoursAgo(70),
+        },
+        {
+          id: "act-nw-3",
+          type: "accepted",
+          actor: "Daniel Brooks",
+          summary: "Accepted Multi-Entity Rollup + Slack Digest Integration ($13,600).",
+          timestamp: hoursAgo(8),
+        },
+      ],
+      createdAt: hoursAgo(72),
+      updatedAt: hoursAgo(8),
+    },
+    {
+      id: "prop-seed-lumen",
+      workspaceId,
+      slug: "lumen-mobile-mvp-draft",
+      title: "Lumen Health — Patient Intake Portal MVP",
+      clientName: "Ananya Rao",
+      clientCompany: "Lumen Clinics",
+      clientEmail: "ananya@lumenclinics.example",
+      senderName,
+      senderCompany,
+      executiveSummary:
+        "Draft scope prepared from initial intake call for a mobile-first appointment check-in and digital consent portal across 3 clinic locations.",
+      currency: "INR",
+      validUntil: daysFromNow(30),
+      paymentTerms: "40% on kickoff, 30% beta launch, 30% final delivery.",
+      notes: "Review clinic SMS provider pricing before publishing to client.",
+      status: "draft",
+      source: "seed",
+      tiers: [
+        {
+          id: "tier-lu-mvp",
+          name: "Single Clinic MVP",
+          tagline: "Launch core check-in flow quickly",
+          price: 240000,
+          billingType: "one_time",
+          recommended: true,
+          deliverables: [
+            "Patient mobile check-in form & consent capture",
+            "Front-desk live queue dashboard",
+            "SMS/WhatsApp reminder templates",
+          ],
+        },
+        {
+          id: "tier-lu-chain",
+          name: "Multi-Clinic Rollout",
+          tagline: "All 3 clinics + analytics",
+          price: 420000,
+          billingType: "one_time",
+          recommended: false,
+          deliverables: [
+            "Everything in Single Clinic MVP",
+            "Location switcher & clinic admin roles",
+            "Wait-time & no-show reporting view",
+          ],
+        },
+      ],
+      addOns: [
+        {
+          id: "addon-lu-lang",
+          name: "Hindi & Regional Language Toggle",
+          description: "Localized patient intake labels for higher completion rates.",
+          price: 45000,
+          billingType: "one_time",
+        },
+      ],
+      timeline: [
+        {
+          id: "tl-lu-1",
+          phase: "Week 1–2 — Flows & UI",
+          duration: "2 weeks",
+          outcome: "Clickable intake prototype approved by clinic ops lead.",
+        },
+        {
+          id: "tl-lu-2",
+          phase: "Week 3–5 — Build & Pilot",
+          duration: "3 weeks",
+          outcome: "Pilot launched at flagship clinic with staff training.",
+        },
+      ],
+      viewCount: 0,
+      lastViewedAt: null,
+      acceptance: null,
+      changeRequest: null,
+      activity: [
+        {
+          id: "act-lu-1",
+          type: "created_via_mcp",
+          actor: "Claude (MCP)",
+          summary: "Drafted proposal from call notes — awaiting pricing review before publishing.",
+          timestamp: hoursAgo(5),
+        },
+      ],
+      createdAt: hoursAgo(5),
+      updatedAt: hoursAgo(5),
+    },
+  ];
+}
